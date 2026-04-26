@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.medops</groupId>
+        <artifactId>medical-device-ai-platform</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>platform-api</artifactId>
+    <name>Platform API (Application Entry)</name>
+
+    <dependencies>
+        <!-- All platform modules -->
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-persistence</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-llm-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-rag</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-tool-engine</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-memory</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-agent-runtime</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.medops</groupId>
+            <artifactId>platform-audit</artifactId>
+        </dependency>
+        <!-- Web + WebSocket -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+        <!-- OpenAPI docs -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+        <!-- Actuator -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
